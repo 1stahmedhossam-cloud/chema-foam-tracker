@@ -477,8 +477,10 @@ async function cycle(manual){
     render();
     if(manual)toast(t('synced'));
   }catch(e){
-    lastErr=e.message==='UNAUTHORIZED'?t('unauth'):(e.message||'network');
-    if(manual)toast(t('fail')+lastErr);
+    const unauth=e.message==='UNAUTHORIZED';
+    lastErr=unauth?t('unauth'):(e.message||'network');
+    if(unauth){toast(t('unauth'));openSettings()}
+    else if(manual)toast(t('fail')+lastErr);
   }finally{
     busy=false;$('#imp').classList.remove('sp');liveTxt();
   }
@@ -665,9 +667,10 @@ function openSettings(){
   dmode='cfg';$('#del').hidden=true;
   $('#dbody').innerHTML=`<h3 style="margin:0">${t('cfg_title')}</h3>
     <label>${t('cfg_url')}<input id="cfg_url" dir="ltr" type="url" placeholder="${esc(t('cfg_url_ph'))}" value="${esc(apiUrl)}"></label>
-    <label>${t('cfg_key')}<input id="cfg_key" dir="ltr" type="password" value="${esc(apiKey)}"></label>
+    <label>${t('cfg_key')}<input id="cfg_key" dir="ltr" type="password" value="${esc(apiKey)}" autocomplete="current-password"></label>
     <div class="hint-box">${t('cfg_hint')}</div>`;
   $('#dlg').showModal();
+  if(apiUrl)setTimeout(()=>{const k=$('#cfg_key');if(k)k.focus()},50);
 }
 function openForm(o){
   dmode='';cur=o?{...o}:{id:null,s:'Leads',e:$('#eng').value||ENG[0],c:'Contractor',d:today};
@@ -869,7 +872,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ind);
 applyTheme();applyLang();splash();
 setInterval(liveTxt,5000);
 // Auto-sync with Google Sheet every 30 seconds when tab is visible
-setInterval(()=>{if(!document.hidden&&apiUrl&&!editing&&!$('#dlg').open)cycle(false)},30000);
+setInterval(()=>{if(!document.hidden&&apiUrl&&lastErr!==t('unauth')&&!editing&&!$('#dlg').open)cycle(false)},30000);
 if(apiUrl)cycle(false);
 </script>
 </body>
