@@ -703,26 +703,30 @@ function setupCard(){
   return `<div class="setup-card"><h3>${t('cfg_need')}</h3><p>${t('cfg_need_p')}</p><button class="pri" data-open-cfg>${t('cfg_open')}</button></div>`;
 }
 
+const SALES_API_URL='';
 const SALES_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vRfrKSCAiVgO7FccR11dXdDnNBvInx6GCoQjxgEUpafv3ccvsPcZzLfhCvBQ2_yOFFr1_HcQW0NS3t/pub?gid=766064257&single=true&output=csv';
 let SX={rows:null,err:false,loading:false,g:'bd',q:''};
 const BDC=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],SLC=[1,16,17,18,19,20,21,22,23,24,25,26,27];
 function csvParse(x){const R=[];let r=[],c='',q=false;for(let i=0;i<x.length;i++){const h=x[i];if(q){if(h=='"'){if(x[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==','){r.push(c);c=''}else if(h=='\n'||h=='\r'){if(h=='\r'&&x[i+1]=='\n')i++;r.push(c);c='';R.push(r);r=[]}else c+=h}if(c!==''||r.length){r.push(c);R.push(r)}return R}
+function agg(A){const f=(r,i)=>String(r[i]||'').trim(),ok=r=>f(r,19)||f(r,20)||f(r,27),H=A.filter(r=>/معتمد/.test(f(r,11))&&!/غير/.test(f(r,11))),R=H.filter(ok);
+  const res={WIN:0,HOLD:0,OPEN:0,other:0},reps={};R.forEach(r=>{const k=f(r,19).toUpperCase();res[k in res&&k!=='other'?k:'other']++});
+  H.forEach(r=>{const n=f(r,16)||'—';(reps[n]=reps[n]||[0,0])[0]++;if(ok(r))reps[n][1]++});
+  return{h:H.length,r:R.length,res,reps:Object.entries(reps).map(([n,[a,b]])=>[n,a,b])}}
 async function loadSales(){
-  if(!SALES_CSV_URL||SX.loading)return;SX.loading=true;SX.err=false;
-  try{const r=await fetch(SALES_CSV_URL);if(!r.ok)throw new Error('HTTP '+r.status);const R=csvParse(await r.text());
-    SX.h=R[0]||[];SX.rows=R.slice(1).filter(a=>(a[1]||'').trim())}catch(e){SX.err=true;SX.em=String(e&&e.message||e)}
+  if(!(SALES_API_URL||SALES_CSV_URL)||SX.loading)return;SX.loading=true;SX.err=false;
+  try{if(SALES_API_URL){const r=await fetch(SALES_API_URL);if(!r.ok)throw new Error('HTTP '+r.status);SX.d=await r.json();if(SX.d.error)throw new Error(SX.d.error)}
+    else{const r=await fetch(SALES_CSV_URL);if(!r.ok)throw new Error('HTTP '+r.status);SX.d=agg(csvParse(await r.text()).slice(1).filter(a=>(a[1]||'').trim()))}
+    SX.rows=1}catch(e){SX.err=true;SX.em=String(e&&e.message||e)}
   SX.loading=false;if(tab==='sales')render();
 }
 const sn=v=>parseFloat(String(v||'').replace(/[^\d.]/g,''))||0,fmt=n=>n.toLocaleString(L==='ar'?'ar-EG':'en-US');
 function salesView(){
-  if(!SALES_CSV_URL)return `<div class="setup-card"><h3>${t('s_need')}</h3><p>${t('s_need_p')}</p></div>`;
+  if(!SALES_API_URL&&!SALES_CSV_URL)return `<div class="setup-card"><h3>${t('s_need')}</h3><p>${t('s_need_p')}</p></div>`;
   if(SX.err)return `<div class="setup-card"><h3>${t('s_fail')}</h3><p dir="ltr" style="color:var(--mut);font-size:12px">${esc(SX.em||'')}</p><button class="pri" data-sx-retry>${t('s_retry')}</button></div>`;
   if(!SX.rows){if(!SX.loading)loadSales();return SK}
-  const f=(r,i)=>String(r[i]||'').trim(),H=SX.rows.filter(r=>/معتمد/.test(f(r,11))&&!/غير/.test(f(r,11))),
-  R=H.filter(r=>f(r,19)||f(r,20)||f(r,27)),N=H.length-R.length,pc=H.length?Math.round(R.length/H.length*100):0;
-  const res=['WIN','HOLD','OPEN'].map(k=>[k,R.filter(r=>f(r,19).toUpperCase()===k).length]);res.push(['s_oth',R.length-res.reduce((a,x)=>a+x[1],0)]);
-  const reps={};H.forEach(r=>{const n=f(r,16)||'—';(reps[n]=reps[n]||[0,0])[0]++;if(f(r,19)||f(r,20)||f(r,27))reps[n][1]++});
-  const rp=Object.entries(reps).sort((a,b)=>b[1][0]-a[1][0]);
+  const D=SX.d,H={length:D.h},R={length:D.r},N=D.h-D.r,pc=D.h?Math.round(D.r/D.h*100):0;
+  const res=[['WIN',D.res.WIN],['HOLD',D.res.HOLD],['OPEN',D.res.OPEN],['s_oth',D.res.other]];
+  const rp=D.reps.map(([n,a,b])=>[n,[a,b]]).sort((x,y)=>y[1][0]-x[1][0]);
   const cl={WIN:'win',HOLD:'hold',OPEN:'open',s_oth:'lost'},mx=Math.max(1,...res.map(x=>x[1]));
   return `<div class="sx">
   <div class="kp"><div class="kc" style="--gc:var(--g)"><small>${t('s_h')}</small><b>${fmt(H.length)}</b></div><div class="kc" style="--gc:var(--bl)"><small>${t('s_r')}</small><b>${fmt(R.length)}</b></div><div class="kc" style="--gc:var(--mut)"><small>${t('s_n')}</small><b>${fmt(N)}</b></div><div class="kc" style="--gc:#17803d"><small>${t('s_p')}</small><b>${fmt(pc)}%</b></div></div>
