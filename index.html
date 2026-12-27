@@ -888,7 +888,7 @@ function liveTxt(){
   const s=lastAt?Math.max(0,Math.round((Date.now()-lastAt)/1000)):-1,st=lastErr?'err':s<0?'mid':s<90?'ok':s<900?'mid':'old';
   el.className='live '+st+(busy?' sp':'');
   const ago=s<0?'':' · '+(s<60?t('ago_s').replace('{0}',s):t('ago_m').replace('{0}',Math.round(s/60)));
-  $('#livet').textContent=(st==='ok'?t('live_on'):st==='err'?t('fail').replace(/[:\s]+$/,''):t('live_sync'))+ago;
+  $('#livet').textContent=(st==='ok'?t('live_on'):st==='err'?t('fail').replace(/[:\s]+$/,'')+(lastErr?' ('+String(lastErr).slice(0,48)+')':''):t('live_sync'))+ago;
   el.title=lastErr||'';
 }
 function applyTheme(){
