@@ -252,6 +252,20 @@ html[dir=ltr] [dir=auto]{text-align:left}html[dir=rtl] [dir=auto]{text-align:rig
 .sx tr:hover td{background:color-mix(in srgb,var(--gc) 7%,var(--card))}
 .sx .ch{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;background:var(--mut)}
 .sx .px{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.sx .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}.sx h2{margin:0 0 10px;font-size:15px}.sx .br{display:grid;grid-template-columns:minmax(80px,140px) 1fr auto;gap:10px;align-items:center;margin:8px 0}.sx .br i{height:10px;border-radius:6px;background:color-mix(in srgb,var(--mut) 18%,transparent);overflow:hidden}.sx .br u{display:block;height:100%;border-radius:6px;background:var(--mut);transition:width .6s}.sx .br u.win{background:#17803d}.sx .br u.hold{background:#c77700}.sx .br u.open{background:#2d8cf0}.sx .br u.lost{background:#d62839}.sx .ch.win{background:#17803d}.sx .ch.hold{background:#c77700}.sx .ch.open{background:#2d8cf0}.sx .ch.lost{background:#d62839}
+
+.sx .kc,.sx .br[role=button]{cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}.sx .kc:hover{transform:translateY(-3px);box-shadow:0 10px 26px -10px var(--gc)}.sx .kc.on{background:color-mix(in srgb,var(--gc) 12%,var(--card))}
+.sx .kc b,.sx .br b{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.sx .br[role=button]{padding:6px 8px;margin:4px -8px;border-radius:10px}.sx .br[role=button]:hover,.sx .br.on{background:color-mix(in srgb,var(--mut) 12%,transparent)}.sx .br.on{outline:2px solid color-mix(in srgb,var(--bl) 55%,transparent)}
+.sx .tip{margin:0 0 10px;color:var(--mut);font-size:12.5px}.sx .dp{margin-top:14px}.sx .dp h2{display:flex;gap:10px;align-items:center}.sx .dp h2 em{font-style:normal;color:var(--mut);font-size:12.5px;font-weight:500;margin-inline-end:auto}
+.sx .it{border-top:1px solid var(--line);padding:2px 0}.sx .it summary{display:flex;gap:10px;align-items:center;padding:9px 0;cursor:pointer;list-style:none}.sx .it summary::-webkit-details-marker{display:none}.sx .it summary b{flex:1}.sx .rp{color:var(--mut);font-size:12.5px}
+.sx .ch.wt{background:#7b879c}.sx dl{margin:0 0 10px;display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:13px}.sx dt{color:var(--mut)}.sx dd{margin:0;white-space:pre-line}
+@media(max-width:560px){.sx dl{grid-template-columns:1fr}}
+@keyframes sxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sxGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sx .dp,.sx .it{animation:sxUp .35s both}.sx .it{animation-delay:calc(var(--i)*35ms)}
+.sx.fx .kc,.sx.fx .panel{animation:sxUp .55s cubic-bezier(.2,.7,.2,1) both}.sx.fx .kc:nth-child(2){animation-delay:.08s}.sx.fx .kc:nth-child(3){animation-delay:.16s}.sx.fx .kc:nth-child(4){animation-delay:.24s}.sx.fx .panel{animation-delay:.3s}
+.sx.fx .br u{transform-origin:inline-start;animation:sxGrow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.45s + var(--i)*90ms)}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -354,6 +368,7 @@ tab_sales:['السيلز','Sales'],s_bd:['تطوير الأعمال BD','Busines
 s_k1:['إجمالي المشاريع','Total projects'],s_k2:['معتمد','Approved'],s_k3:['أولوية عالية (5)','Top priority (5)'],s_k4:['قيد التنفيذ','In progress'],
 s_k5:['صفقات WIN','Won deals'],s_k6:['القيمة المتوقعة (ج.م)','Expected value (EGP)'],s_k7:['القيمة الفعلية (ج.م)','Actual value (EGP)'],s_k8:['قيد المتابعة OPEN / HOLD','Open / On hold'],
 s_h:['فرص اتحوّلت للسيلز (معتمدة)','Handed to Sales (approved)'],s_r:['ردّ السيلز عليها','Sales responded'],s_n:['لم يردّ بعد','No response yet'],s_p:['نسبة الرد','Response rate'],s_res:['نتيجة الفرص التي ردّ عليها السيلز','Outcome of responded opportunities'],s_rep:['حسب مسئول المبيعات (ردّ / محوّل)','By sales rep (responded / handed)'],s_oth:['أخرى','Other'],
+s_unas:['بدون مسئول مبيعات','Unassigned'],s_d_all:['جميع الفرص المحوّلة للسيلز','All opportunities handed to Sales'],s_d_resp:['فرص ردّ عليها السيلز','Opportunities Sales responded to'],s_d_none:['فرص لم يردّ عليها السيلز بعد','Opportunities awaiting a Sales response'],s_d_res:['فرص بنتيجة','Opportunities with outcome'],s_d_rep:['فرص مسئول المبيعات','Opportunities of'],s_c:['فرصة','opportunities'],s_x:['إغلاق','Close'],s_wait:['لم يردّ بعد','No response yet'],s_rsp:['تم الردّ','Responded'],s_stg:['المرحلة','Stage'],s_prd:['المنتجات المتوقعة','Expected products'],s_val:['القيمة المتوقعة (ج.م)','Expected value (EGP)'],s_nts:['ملاحظات المتابعة وردّ السيلز','Follow-up notes & Sales feedback'],s_nn:['لا توجد ملاحظات مسجّلة.','No notes recorded.'],s_tip:['اضغط على أي عنصر لعرض فرصه','Click any item to see its opportunities'],
 s_none:['لا توجد مشاريع مطابقة.','No matching projects.'],s_load:['جارٍ تحميل شيت المبيعات…','Loading the sales sheet…'],
 s_need:['اربط شيت BD-SALES بالموقع','Connect the BD-SALES sheet'],s_need_p:['يلزم ربط شيت BD-SALES بالصفحة (للعرض فقط).','The BD-SALES sheet must be connected to the page (view only).'],
 s_fail:['تعذّر تحميل شيت المبيعات','Could not load the sales sheet'],s_retry:['إعادة المحاولة','Retry'],
@@ -458,7 +473,7 @@ function applyPayload(data){
     vw=data.visits.filter(w=>w.s&&Array.isArray(w.rows)).sort((a,b)=>a.s.localeCompare(b.s));
     if(!vk||!vw.some(w=>w.s===vk))vk=pickWeek();
   }
-  if(data.lastAt)lastAt=data.lastAt;
+  if(data.lastAt){const x=typeof data.lastAt==='number'?data.lastAt:Date.parse(data.lastAt);lastAt=isNaN(x)?Date.now():x}
   lastErr='';
   cacheState();
 }
@@ -719,19 +734,30 @@ async function loadSales(){
     SX.rows=1}catch(e){SX.err=true;SX.em=String(e&&e.message||e)}
   SX.loading=false;if(tab==='sales')render();
 }
-const sn=v=>parseFloat(String(v||'').replace(/[^\d.]/g,''))||0,fmt=n=>n.toLocaleString(L==='ar'?'ar-EG':'en-US');
+const sn=v=>parseFloat(String(v||'').replace(/[^\d.]/g,''))||0,fmt=n=>(+n).toLocaleString('en-US');
 function salesView(){
   if(!SALES_API_URL&&!SALES_CSV_URL)return `<div class="setup-card"><h3>${t('s_need')}</h3><p>${t('s_need_p')}</p></div>`;
   if(SX.err)return `<div class="setup-card"><h3>${t('s_fail')}</h3><p dir="ltr" style="color:var(--mut);font-size:12px">${esc(SX.em||'')}</p><button class="pri" data-sx-retry>${t('s_retry')}</button></div>`;
   if(!SX.rows){if(!SX.loading)loadSales();return SK}
-  const D=SX.d,H={length:D.h},R={length:D.r},N=D.h-D.r,pc=D.h?Math.round(D.r/D.h*100):0;
-  const res=[['WIN',D.res.WIN],['HOLD',D.res.HOLD],['OPEN',D.res.OPEN],['s_oth',D.res.other]];
-  const rp=D.reps.map(([n,a,b])=>[n,[a,b]]).sort((x,y)=>y[1][0]-x[1][0]);
-  const cl={WIN:'win',HOLD:'hold',OPEN:'open',s_oth:'lost'},mx=Math.max(1,...res.map(x=>x[1]));
-  return `<div class="sx">
-  <div class="kp"><div class="kc" style="--gc:var(--g)"><small>${t('s_h')}</small><b>${fmt(H.length)}</b></div><div class="kc" style="--gc:var(--bl)"><small>${t('s_r')}</small><b>${fmt(R.length)}</b></div><div class="kc" style="--gc:var(--mut)"><small>${t('s_n')}</small><b>${fmt(N)}</b></div><div class="kc" style="--gc:#17803d"><small>${t('s_p')}</small><b>${fmt(pc)}%</b></div></div>
-  <div class="px"><section class="panel"><h2>${t('s_res')}</h2>${res.map(([k,v])=>`<div class="br"><span class="ch ${cl[k]}">${k==='s_oth'?t(k):k}</span><i><u style="width:${v/mx*100}%" class="${cl[k]}"></u></i><b>${fmt(v)}</b></div>`).join('')}</section>
-  <section class="panel"><h2>${t('s_rep')}</h2>${rp.map(([n,[a,b]])=>`<div class="br"><span>${esc(n)}</span><i><u style="width:${a?b/a*100:0}%" class="win"></u></i><b>${b} / ${a}</b></div>`).join('')||`<p class="empty">${t('s_none')}</p>`}</section></div></div>`;
+  const D=SX.d,I=D.items||null,sel=SX.sel,N=D.h-D.r,pc=D.h?Math.round(D.r/D.h*100):0;
+  const rk=v=>{v=String(v||'').toUpperCase();return v==='WIN'||v==='HOLD'||v==='OPEN'?v:'other'},cl={WIN:'win',HOLD:'hold',OPEN:'open',other:'lost'};
+  const res=[['WIN',D.res.WIN],['HOLD',D.res.HOLD],['OPEN',D.res.OPEN],['other',D.res.other]],mx=Math.max(1,...res.map(x=>x[1]));
+  const rp=D.reps.map(([n,a,b])=>[n||'—',a,b]).sort((x,y)=>y[1]-x[1]);
+  const on=(tp,k)=>sel&&sel.t===tp&&(k===undefined||sel.k===k)?' on':'';
+  const at=(tp,k)=>I&&tp?` data-sx="${tp}:${esc(k||'')}" tabindex="0" role="button"`:'';
+  const kc=(v,lab,col,tp,u)=>`<div class="kc${on(tp,'')}" style="--gc:${col}"${at(tp)}><small>${t(lab)}</small><b data-cn="${v}"${u?' data-u="%"':''}>${v}${u||''}</b></div>`;
+  const nm=n=>n==='—'?t('s_unas'):esc(n);
+  let det='';
+  if(I&&sel){
+    const f=it=>sel.t==='all'||(sel.t==='resp'&&it[7])||(sel.t==='none'&&!it[7])||(sel.t==='res'&&it[7]&&rk(it[2])===sel.k)||(sel.t==='rep'&&(it[1]||'—')===sel.k);
+    const L2=I.filter(f),ttl=sel.t==='res'?t('s_d_res')+' '+(sel.k==='other'?t('s_oth'):sel.k):sel.t==='rep'?t('s_d_rep')+' '+(sel.k==='—'?t('s_unas'):sel.k):t('s_d_'+sel.t);
+    det=`<section class="panel dp"><h2>${ttl}<em>${L2.length} ${t('s_c')}</em><button class="ghost" data-sx-x>${t('s_x')}</button></h2>${L2.map((it,n)=>`<details class="it" style="--i:${n}"><summary><b>${esc(it[0])}</b>${sel.t!=='rep'?`<span class="rp">${nm(it[1]||'—')}</span>`:''}<span class="ch ${it[7]?cl[rk(it[2])]:'wt'}">${it[7]?esc(it[2]||t('s_rsp')):t('s_wait')}</span></summary><dl><dt>${t('s_stg')}</dt><dd>${esc(it[3])||'—'}</dd><dt>${t('s_prd')}</dt><dd>${esc(it[4])||'—'}</dd><dt>${t('s_val')}</dt><dd>${it[5]?`<bdi>${fmt(sn(it[5]))}</bdi>`:'—'}</dd><dt>${t('s_nts')}</dt><dd>${esc(it[6])||`<i>${t('s_nn')}</i>`}</dd></dl></details>`).join('')||`<p class="empty">${t('s_none')}</p>`}</section>`;
+  }
+  return `<div class="sx${SX.fx?' fx':''}">
+  <div class="kp">${kc(D.h,'s_h','var(--g)','all')}${kc(D.r,'s_r','var(--bl)','resp')}${kc(N,'s_n','#7b879c','none')}${kc(pc,'s_p','#17803d','',1)}</div>
+  ${I?`<p class="tip">${t('s_tip')}</p>`:''}
+  <div class="px"><section class="panel"><h2>${t('s_res')}</h2>${res.map(([k,v],n)=>`<div class="br${on('res',k)}" style="--i:${n}"${at('res',k)}><span class="ch ${cl[k]}">${k==='other'?t('s_oth'):k}</span><i><u style="width:${v/mx*100}%" class="${cl[k]}"></u></i><b dir="ltr">${v}</b></div>`).join('')}</section>
+  <section class="panel"><h2>${t('s_rep')}</h2>${rp.map(([n,a,b],x)=>`<div class="br${on('rep',n)}" style="--i:${x}"${at('rep',n)}><span>${nm(n)}</span><i><u style="width:${a?b/a*100:0}%" class="win"></u></i><b dir="ltr">${b} / ${a}</b></div>`).join('')||`<p class="empty">${t('s_none')}</p>`}</section></div>${det}</div>`;
 }
 function render(){
   if(editing)return;
@@ -739,7 +765,8 @@ function render(){
   const M=$('#main'),go=animNext;M.classList.toggle('go',go);animNext=false;
   document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-selected',b.dataset.t===tab)});
   pipe(l);kpis(l);syncUI(le);
-  if(tab==='sales'){const f=document.activeElement&&document.activeElement.id==='sxq';M.innerHTML=salesView();ind();if(f){const i=$('#sxq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}return}
+  if(tab!=='sales')SX.vis=false;
+  if(tab==='sales'){const f=document.activeElement&&document.activeElement.id==='sxq';SX.fx=!SX.vis&&!!SX.rows;if(SX.rows)SX.vis=true;M.innerHTML=salesView();countAll(M,SX.fx);ind();if(f){const i=$('#sxq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}return}
   if(!apiUrl&&!ready){M.innerHTML=setupCard();ind();return}
   M.innerHTML=tab==='visits'?visitsView():!ready?SK:!all.length?`<p class="empty">${t('nores')}</p>`:tab==='today'?todayView(l):tab==='list'?listView(l):perfView(l,le,lc);
   countAll(M,go);ind();
@@ -893,7 +920,9 @@ $('#theme').onclick=()=>{const h=document.documentElement;h.classList.add('tt');
 $('#cfg').onclick=openSettings;
 $('#live').onclick=()=>apiUrl?cycle(true):openSettings();
 $('#pipe').onclick=e=>{const b=e.target.closest('.seg');if(!b)return;fst=fst===b.dataset.s?'':b.dataset.s;tab='list';animNext=true;render()};
-document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-sxg]');if(g){SX.g=g.dataset.sxg;render();return}if(e.target.closest&&e.target.closest('[data-sx-retry]')){SX.rows=null;loadSales();render()}});
+const sxClick=e=>{const x=e.target.closest&&e.target.closest('[data-sx]');if(x){const[p,...k]=x.dataset.sx.split(':'),key=k.join(':');SX.sel=SX.sel&&SX.sel.t===p&&SX.sel.k===key?null:{t:p,k:key};render();const d=$('.sx .dp');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'});return true}if(e.target.closest&&e.target.closest('[data-sx-x]')){SX.sel=null;render();return true}};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.sx){e.preventDefault();sxClick(e)}});
+document.addEventListener('click',e=>{if(sxClick(e))return;const g=e.target.closest&&e.target.closest('[data-sxg]');if(g){SX.g=g.dataset.sxg;render();return}if(e.target.closest&&e.target.closest('[data-sx-retry]')){SX.rows=null;loadSales();render()}});
 document.addEventListener('input',e=>{if(e.target.id==='sxq'){SX.q=e.target.value;render()}});
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;animNext=true;goTop();render()}};
 document.querySelectorAll('.kpi').forEach(k=>k.onclick=()=>{const n=k.dataset.k;if(n==='1')fst='';else if(n==='2')fst='Approved';else if(n==='3')fst='NA';tab=n==='4'?'perf':'list';animNext=true;goTop();render()});
