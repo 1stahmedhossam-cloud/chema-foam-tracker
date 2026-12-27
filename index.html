@@ -237,6 +237,21 @@ html.tt *,html.tt *::before,html.tt *::after{transition:background-color .45s,co
 @media (hover:none){.vr .ed{opacity:.55}}
 html[dir=ltr] [dir=auto]{text-align:left}html[dir=rtl] [dir=auto]{text-align:right}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+
+.sx{--g:#274e13;--bl:#0b5394}
+.sx .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.sx .kc{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gc);border-radius:14px;padding:12px 16px;box-shadow:var(--sh)}
+.sx .kc small{display:block;color:var(--mut);font-size:12px}.sx .kc b{font-size:24px;font-weight:700}
+.sx .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.sx .tb input{flex:1 1 220px;max-width:360px}
+.sx .seg2 button.on.bd{background:var(--g);color:#fff}.sx .seg2 button.on.sl{background:var(--bl);color:#fff}
+.sx .tw{overflow:auto;max-height:calc(100vh - 300px);border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.sx table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.sx th{position:sticky;top:0;z-index:2;background:var(--gc);color:#fff;text-align:start;padding:10px 12px;white-space:nowrap;font-weight:600}
+.sx td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;min-width:96px;max-width:260px;white-space:pre-line}
+.sx td:first-child,.sx th:first-child{position:sticky;inset-inline-start:0;background:var(--card);font-weight:600;z-index:1}.sx th:first-child{background:var(--gc);z-index:3}
+.sx tr:hover td{background:color-mix(in srgb,var(--gc) 7%,var(--card))}
+.sx .ch{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;background:var(--mut)}
+.sx .px{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.sx .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}.sx h2{margin:0 0 10px;font-size:15px}.sx .br{display:grid;grid-template-columns:minmax(80px,140px) 1fr auto;gap:10px;align-items:center;margin:8px 0}.sx .br i{height:10px;border-radius:6px;background:color-mix(in srgb,var(--mut) 18%,transparent);overflow:hidden}.sx .br u{display:block;height:100%;border-radius:6px;background:var(--mut);transition:width .6s}.sx .br u.win{background:#17803d}.sx .br u.hold{background:#c77700}.sx .br u.open{background:#2d8cf0}.sx .br u.lost{background:#d62839}.sx .ch.win{background:#17803d}.sx .ch.hold{background:#c77700}.sx .ch.open{background:#2d8cf0}.sx .ch.lost{background:#d62839}
 </style>
 </head>
 <body>
@@ -263,6 +278,7 @@ html[dir=ltr] [dir=auto]{text-align:left}html[dir=rtl] [dir=auto]{text-align:rig
       <button data-t="today" class="on" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span data-i="tab_today"></span></button>
       <button data-t="list" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg><span data-i="tab_list"></span></button>
       <button data-t="visits" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-i="tab_visits"></span></button>
+      <button data-t="sales" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17l6-6 4 4 7-8v5h2V4h-8v2h5l-5.5 6.2-4-4L2 15.5z"/></svg><span data-i="tab_sales"></span></button>
       <button data-t="perf" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9h3v11H5zm5.5-5h3v16h-3zM16 13h3v7h-3z"/></svg><span data-i="tab_perf"></span></button>
     </nav>
     <button id="imp" class="ghost" data-i="sync"></button>
@@ -334,6 +350,13 @@ m_opps:['إجمالي الفرص الجديدة','New opportunities'],m_visits:[
 m_prod:['منتج الشهر (الأكثر طلباً)','Product of the Month'],m_prod_sub:['{0} مشروع خلال آخر شهر','{0} projects in the last month'],m_prod_all:['الأكثر طلباً إجمالاً ({0} مشروع)','Top product overall ({0} projects)'],m_no_prod:['لا توجد بيانات منتجات كافية','Not enough product data'],
 m_opps_sub:['بحسب تاريخ آخر زيارة','By visit date'],m_visits_sub:['من الجدول الأسبوعي','From weekly planner'],m_fups_sub:['متابعات نشطة / مجدولة','Scheduled follow-ups'],
 cat_all:['الكل','All'],
+tab_sales:['السيلز','Sales'],s_bd:['تطوير الأعمال BD','Business Development'],s_sl:['المبيعات Sales','Sales'],s_q:['ابحث في المشاريع','Search projects'],
+s_k1:['إجمالي المشاريع','Total projects'],s_k2:['معتمد','Approved'],s_k3:['أولوية عالية (5)','Top priority (5)'],s_k4:['قيد التنفيذ','In progress'],
+s_k5:['صفقات WIN','Won deals'],s_k6:['القيمة المتوقعة (ج.م)','Expected value (EGP)'],s_k7:['القيمة الفعلية (ج.م)','Actual value (EGP)'],s_k8:['قيد المتابعة OPEN / HOLD','Open / On hold'],
+s_h:['فرص اتحوّلت للسيلز (معتمدة)','Handed to Sales (approved)'],s_r:['ردّ السيلز عليها','Sales responded'],s_n:['لم يردّ بعد','No response yet'],s_p:['نسبة الرد','Response rate'],s_res:['نتيجة الفرص التي ردّ عليها السيلز','Outcome of responded opportunities'],s_rep:['حسب مسئول المبيعات (ردّ / محوّل)','By sales rep (responded / handed)'],s_oth:['أخرى','Other'],
+s_none:['لا توجد مشاريع مطابقة.','No matching projects.'],s_load:['جارٍ تحميل شيت المبيعات…','Loading the sales sheet…'],
+s_need:['اربط شيت BD-SALES بالموقع','Connect the BD-SALES sheet'],s_need_p:['يلزم ربط شيت BD-SALES بالصفحة (للعرض فقط).','The BD-SALES sheet must be connected to the page (view only).'],
+s_fail:['تعذّر تحميل شيت المبيعات','Could not load the sales sheet'],s_retry:['إعادة المحاولة','Retry'],
 p_pipe:['مسار الفرص','Pipeline'],p_eng:['المهندسين','Engineers'],p_cat:['نوع العميل','Client type'],p_prod:['الطلب على المنتجات','Product demand'],
 th_cat:['نوع العميل','Client type'],th_opp:['الفرص','Opportunities'],th_apr:['الاعتماد','Approved'],th_rate:['نسبة الاعتماد','Approval rate'],tot:['الإجمالي','Total'],mentions:['إشارة','mentions'],p_hint:['اضغط على أي عنصر لعرض فرصه','Click any item to see its opportunities'],
 cfg_title:['إعدادات الربط بـ Google Sheets','Google Sheets Connection Settings'],
@@ -668,10 +691,10 @@ function perfView(l,le,lc){
 function syncUI(le){
   const isL=tab==='list',e=$('#eng').value;
   $('#catsel').innerHTML=[['',le.length],...CAT.map(c=>[c,le.filter(o=>o.c===c).length])].map(([c,k])=>`<option value="${c}"${cat===c?' selected':''}>${esc(c?cl(c):t('cat_all'))} (${k})</option>`).join('');
-  $('#catw').hidden=tab==='visits';
+  $('#catw').hidden=tab==='visits'||tab==='sales';$('#eng').closest('.fl').hidden=tab==='sales';
   $('#lt').hidden=!isL;$('#pipe').hidden=!isL||vm==='board';$('#colb').hidden=!(isL&&vm==='table');
   document.querySelectorAll('#vs button').forEach(b=>b.classList.toggle('on',b.dataset.v===vm));
-  $('#add').hidden=tab==='visits'||tab==='perf'||!apiUrl;
+  $('#add').hidden=tab==='visits'||tab==='perf'||tab==='sales'||!apiUrl;
   const f=[];if(e)f.push(['eng',t('f_eng'),e]);if(cat&&tab!=='visits')f.push(['cat',t('f_cat'),cl(cat)]);if(fst&&isL)f.push(['st',t('stage_f'),fst==='NA'?t('k_na'):sl(fst)]);if(fprod&&isL)f.push(['prod',t('f_prod'),fprod]);
   const C=$('#chips');C.hidden=!f.length;
   C.innerHTML=f.length?f.map(([k,l,v])=>`<span class="fc"><small>${esc(l)}</small> ${esc(v)}<button data-rm="${k}" aria-label="remove">${IC.x}</button></span>`).join('')+`<button class="ghost sm" data-clr>${t('chip_clear')}</button>`:'';
@@ -679,12 +702,40 @@ function syncUI(le){
 function setupCard(){
   return `<div class="setup-card"><h3>${t('cfg_need')}</h3><p>${t('cfg_need_p')}</p><button class="pri" data-open-cfg>${t('cfg_open')}</button></div>`;
 }
+
+const SALES_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vRfrKSCAiVgO7FccR11dXdDnNBvInx6GCoQjxgEUpafv3ccvsPcZzLfhCvBQ2_yOFFr1_HcQW0NS3t/pub?gid=766064257&single=true&output=csv';
+let SX={rows:null,err:false,loading:false,g:'bd',q:''};
+const BDC=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],SLC=[1,16,17,18,19,20,21,22,23,24,25,26,27];
+function csvParse(x){const R=[];let r=[],c='',q=false;for(let i=0;i<x.length;i++){const h=x[i];if(q){if(h=='"'){if(x[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==','){r.push(c);c=''}else if(h=='\n'||h=='\r'){if(h=='\r'&&x[i+1]=='\n')i++;r.push(c);c='';R.push(r);r=[]}else c+=h}if(c!==''||r.length){r.push(c);R.push(r)}return R}
+async function loadSales(){
+  if(!SALES_CSV_URL||SX.loading)return;SX.loading=true;SX.err=false;
+  try{const r=await fetch(SALES_CSV_URL,{cache:'no-store'});if(!r.ok)throw 0;const R=csvParse(await r.text());
+    SX.h=R[0]||[];SX.rows=R.slice(1).filter(a=>(a[1]||'').trim())}catch(e){SX.err=true}
+  SX.loading=false;if(tab==='sales')render();
+}
+const sn=v=>parseFloat(String(v||'').replace(/[^\d.]/g,''))||0,fmt=n=>n.toLocaleString(L==='ar'?'ar-EG':'en-US');
+function salesView(){
+  if(!SALES_CSV_URL)return `<div class="setup-card"><h3>${t('s_need')}</h3><p>${t('s_need_p')}</p></div>`;
+  if(SX.err)return `<div class="setup-card"><h3>${t('s_fail')}</h3><button class="pri" data-sx-retry>${t('s_retry')}</button></div>`;
+  if(!SX.rows){if(!SX.loading)loadSales();return SK}
+  const f=(r,i)=>String(r[i]||'').trim(),H=SX.rows.filter(r=>/معتمد/.test(f(r,11))&&!/غير/.test(f(r,11))),
+  R=H.filter(r=>f(r,19)||f(r,20)||f(r,27)),N=H.length-R.length,pc=H.length?Math.round(R.length/H.length*100):0;
+  const res=['WIN','HOLD','OPEN'].map(k=>[k,R.filter(r=>f(r,19).toUpperCase()===k).length]);res.push(['s_oth',R.length-res.reduce((a,x)=>a+x[1],0)]);
+  const reps={};H.forEach(r=>{const n=f(r,16)||'—';(reps[n]=reps[n]||[0,0])[0]++;if(f(r,19)||f(r,20)||f(r,27))reps[n][1]++});
+  const rp=Object.entries(reps).sort((a,b)=>b[1][0]-a[1][0]);
+  const cl={WIN:'win',HOLD:'hold',OPEN:'open',s_oth:'lost'},mx=Math.max(1,...res.map(x=>x[1]));
+  return `<div class="sx">
+  <div class="kp"><div class="kc" style="--gc:var(--g)"><small>${t('s_h')}</small><b>${fmt(H.length)}</b></div><div class="kc" style="--gc:var(--bl)"><small>${t('s_r')}</small><b>${fmt(R.length)}</b></div><div class="kc" style="--gc:var(--mut)"><small>${t('s_n')}</small><b>${fmt(N)}</b></div><div class="kc" style="--gc:#17803d"><small>${t('s_p')}</small><b>${fmt(pc)}%</b></div></div>
+  <div class="px"><section class="panel"><h2>${t('s_res')}</h2>${res.map(([k,v])=>`<div class="br"><span class="ch ${cl[k]}">${k==='s_oth'?t(k):k}</span><i><u style="width:${v/mx*100}%" class="${cl[k]}"></u></i><b>${fmt(v)}</b></div>`).join('')}</section>
+  <section class="panel"><h2>${t('s_rep')}</h2>${rp.map(([n,[a,b]])=>`<div class="br"><span>${esc(n)}</span><i><u style="width:${a?b/a*100:0}%" class="win"></u></i><b>${b} / ${a}</b></div>`).join('')||`<p class="empty">${t('s_none')}</p>`}</section></div></div>`;
+}
 function render(){
   if(editing)return;
   const e=$('#eng').value,A=live(),le=A.filter(o=>!e||E(o)===e),l=le.filter(o=>!cat||o.c===cat),lc=A.filter(o=>!cat||o.c===cat);
   const M=$('#main'),go=animNext;M.classList.toggle('go',go);animNext=false;
   document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-selected',b.dataset.t===tab)});
   pipe(l);kpis(l);syncUI(le);
+  if(tab==='sales'){const f=document.activeElement&&document.activeElement.id==='sxq';M.innerHTML=salesView();ind();if(f){const i=$('#sxq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}return}
   if(!apiUrl&&!ready){M.innerHTML=setupCard();ind();return}
   M.innerHTML=tab==='visits'?visitsView():!ready?SK:!all.length?`<p class="empty">${t('nores')}</p>`:tab==='today'?todayView(l):tab==='list'?listView(l):perfView(l,le,lc);
   countAll(M,go);ind();
@@ -838,6 +889,8 @@ $('#theme').onclick=()=>{const h=document.documentElement;h.classList.add('tt');
 $('#cfg').onclick=openSettings;
 $('#live').onclick=()=>apiUrl?cycle(true):openSettings();
 $('#pipe').onclick=e=>{const b=e.target.closest('.seg');if(!b)return;fst=fst===b.dataset.s?'':b.dataset.s;tab='list';animNext=true;render()};
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-sxg]');if(g){SX.g=g.dataset.sxg;render();return}if(e.target.closest&&e.target.closest('[data-sx-retry]')){SX.rows=null;loadSales();render()}});
+document.addEventListener('input',e=>{if(e.target.id==='sxq'){SX.q=e.target.value;render()}});
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;animNext=true;goTop();render()}};
 document.querySelectorAll('.kpi').forEach(k=>k.onclick=()=>{const n=k.dataset.k;if(n==='1')fst='';else if(n==='2')fst='Approved';else if(n==='3')fst='NA';tab=n==='4'?'perf':'list';animNext=true;goTop();render()});
 $('#vs').onclick=e=>{const b=e.target.closest('button');if(b){vm=b.dataset.v;ls.set('vm',vm);animNext=true;render()}};
