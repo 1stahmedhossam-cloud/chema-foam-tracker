@@ -523,6 +523,8 @@ const ymd=d=>d.toLocaleDateString('en-CA');
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 const today=ymd(new Date());
 
+/* one-time cleanup: drop any old saved Apps Script URL/key so the current default is used */
+if(ls.get('cf_cfg_v')!=='4'){ls.rm('cf_api_url');ls.rm('cf_api_key');ls.set('cf_cfg_v','4')}
 let apiUrl=ls.get('cf_api_url')||DEFAULT_API_URL;
 let apiKey=ls.get('cf_api_key')||'';
 let vw=[],vk='',vcx=null,dmode='';
